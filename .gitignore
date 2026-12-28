@@ -1,0 +1,35 @@
+# ------------------------------------------------------------
+# .gitignore for Applied AI Automation & Analytics
+# Author: Bijo Joseph
+# Purpose: tells Git which files must NEVER be uploaded to
+#          GitHub, so passwords, keys and private data stay
+#          on my computer only.
+# ------------------------------------------------------------
+
+# 1. Secrets
+# What: the .env file holds real passwords and API keys.
+# Why: anyone on the internet could use them if they were public.
+# Note: .env.example (setting names only, no values) IS uploaded.
+.env
+*.env
+!.env.example
+
+# 2. n8n's local data
+# What: the folder where n8n saves workflows, logins and keys
+#       while it runs in Docker.
+# Why: it contains stored credentials. Workflows are exported
+#      to workflows/ as clean JSON files instead.
+n8n_data/
+.n8n/
+
+# 3. Real data exports
+# What: any CSV or Excel export of real leads or clients.
+# Why: real people's details must stay private.
+data/private/
+*.private.csv
+
+# 4. Operating system clutter
+# What: hidden files that Mac and Windows create on their own.
+# Why: they are not part of the project.
+.DS_Store
+Thumbs.db
